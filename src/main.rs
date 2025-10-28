@@ -8,13 +8,13 @@ fn main() {
     println!("Original vector: {integers:?}");
     println!("Sorted vector: {sorted:?}");
    
-    let median: f32;
-    if sorted.len() % 2 == 0 {
+    
+    let median: f32 = if sorted.len().is_multiple_of(2) {
        let (middle_start, middle_end) = (sorted[(sorted.len()/2) - 1] as f32, sorted[sorted.len()/2] as f32);
-       median = (middle_start + middle_end)/2.0;
+       (middle_start + middle_end)/2.0
     } else {
-       median = sorted[(sorted.len()-1)/2] as f32;
-    }
+       sorted[(sorted.len()-1)/2] as f32
+    };
     println!("Median value: {median}");      
 
     let mut rep = HashMap::new();
@@ -26,10 +26,17 @@ fn main() {
 
     if let Some(&max_freq) =  rep.values().max() {
         rep.retain(|_, &mut frequency| frequency == max_freq);
-        if rep.len() != integers.len() {
-            println!("Modal value: {:?}", rep.keys());
+        // Emulate null behavior.
+        let modal = if rep.len() != integers.len() {
+            Some(rep.keys())
         } else {
-            println!("Modal value: amodal");
-        }
+            None
+        };
+        
+        // Instead of matching a variable, it could've printed the values in the previous block.
+        match modal {
+           Some(keys) => println!("Modal value{}: {:?}", if keys.len() > 1 {"s"} else {""}, keys),
+           None => println!("Modal value: None"),
+        };
     }
 }
